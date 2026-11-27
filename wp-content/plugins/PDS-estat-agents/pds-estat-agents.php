@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PDS Estat dels agents
  * Description:       Estado de los agentes del Mac mini de PDS en el administrador. El mini envía un JSON por REST (con su contraseña de aplicación) y aquí solo lo ven los administradores. No hay ninguna lectura pública.
- * Version:           1.17.0
+ * Version:           1.18.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Paladini Digital Solutions
@@ -477,11 +477,29 @@ JS
 	);
 } );
 
+/** ¿La página actual lleva el dashboard? */
+function pdsea_es_pagina() {
+	return is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'pds_estat_agents' );
+}
+
+// Además de la cabecera: <meta name="robots" content="noindex, nofollow, noarchive"> en esa página.
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( pdsea_es_pagina() ) {
+		$robots['noindex']   = true;
+		$robots['nofollow']  = true;
+		$robots['noarchive'] = true;
+		unset( $robots['index'], $robots['follow'], $robots['max-image-preview'] );
+	}
+	return $robots;
+}, 999 );
+// Yoast, si decide por su cuenta
+add_filter( 'wpseo_robots', function ( $r ) { return pdsea_es_pagina() ? 'noindex, nofollow, noarchive' : $r; }, 999 );
+
 // La página que lo lleva no se indexa ni se cachea.
 add_action( 'template_redirect', function () {
 	if ( is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'pds_estat_agents' ) ) {
 		nocache_headers();
-		header( 'X-Robots-Tag: noindex, nofollow', true );
+		header( 'X-Robots-Tag: noindex, nofollow, noarchive', true );
 	}
 } );
 
