@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PDS Estat dels agents
  * Description:       Estado de los agentes del Mac mini de PDS en el administrador. El mini envía un JSON por REST (con su contraseña de aplicación) y aquí solo lo ven los administradores. No hay ninguna lectura pública.
- * Version:           1.16.0
+ * Version:           1.17.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Paladini Digital Solutions
@@ -601,6 +601,8 @@ function pdsea_dashboard() {
 	.pdsea-posts li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;font-size:.85rem;line-height:1.35;align-items:baseline}
 	.pdsea-posts a{color:var(--brand);text-decoration:none}
 	.pdsea-post-f,.pdsea-post-n{color:var(--muted);font-size:.75rem;white-space:nowrap}
+/* En esta página interna sobran el formulario de contacto del pie y el chat */
+	#PDS_contactUs,.pdswt-fab,.pdswt-float,.pdswt-float-panel,.pdswt-chat--floating{display:none!important}
 	.pdsea-foot{margin-top:16px;font-size:.8rem;color:var(--muted)}
 	</style>
 	<div class="pdsea">
