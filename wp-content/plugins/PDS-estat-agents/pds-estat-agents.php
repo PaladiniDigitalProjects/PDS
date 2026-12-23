@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PDS Estat dels agents
  * Description:       Estado de los agentes del Mac mini de PDS en el administrador. El mini envía un JSON por REST (con su contraseña de aplicación) y aquí solo lo ven los administradores. No hay ninguna lectura pública.
- * Version:           1.18.0
+ * Version:           1.19.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Paladini Digital Solutions
@@ -182,6 +182,8 @@ function pdsea_extra( $x ) {
 					'total' => (int) $c['total'],
 					'delta' => is_numeric( $c['delta'] ?? null ) ? (int) $c['delta'] : null,
 					'desde' => pdsea_texto( $c['desde'] ?? '', 10 ),
+					'bajas'     => is_numeric( $c['bajas'] ?? null ) ? (int) $c['bajas'] : null,
+					'rebotados' => is_numeric( $c['rebotados'] ?? null ) ? (int) $c['rebotados'] : null,
 				);
 			}
 		}
@@ -660,6 +662,10 @@ function pdsea_dashboard() {
 					<div class="pdsea-contactos">
 					<?php if ( ! empty( $a['extra']['contactos']['crm'] ) ) { echo pdsea_cifra( 'Contactos en el CRM', $a['extra']['contactos']['crm'] ); } // phpcs:ignore WordPress.Security.EscapeOutput -- escapado dentro ?>
 					<?php if ( ! empty( $a['extra']['contactos']['mailchimp'] ) ) { echo pdsea_cifra( 'Suscriptores en Mailchimp', $a['extra']['contactos']['mailchimp'] ); } // phpcs:ignore WordPress.Security.EscapeOutput -- escapado dentro ?>
+					<?php $mc = $a['extra']['contactos']['mailchimp'] ?? array(); ?>
+					<?php if ( isset( $mc['bajas'], $mc['rebotados'] ) ) : ?>
+						<small><?php echo esc_html( sprintf( 'No reciben la newsletter: %d bajas y %d rebotados.', $mc['bajas'], $mc['rebotados'] ) ); ?></small>
+					<?php endif; ?>
 					<small>Entre paréntesis, los nuevos de los últimos 30 días.</small>
 					</div>
 				<?php endif; ?>
