@@ -403,6 +403,16 @@ li.type-service > .wp-block-cover:has(.pds-service-card-img) {
     }
 }
 
+// Home: botones blancos sobre página blanca, con sombra suave para que se distingan.
+// Misma que el «Read more» de Insights (Daniel, 29/12)
+body.home main .wp-block-button__link.has-white-background-color {
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.18);
+
+    &:hover {
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
+    }
+}
+
 /* SOLUTIONS */
 
 

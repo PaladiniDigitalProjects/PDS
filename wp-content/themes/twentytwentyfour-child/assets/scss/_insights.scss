@@ -361,6 +361,12 @@ html.pds-dark {
   .pds-insights-arxiu .wp-block-post-date {
     color: #9a9a9a;
   }
+
+  // El botón «Read more» del destacado es blanco también en oscuro: texto negro
+  // (la regla general de enlaces de _darkmode lo ponía blanco sobre blanco)
+  .pds-insights-destacat a.wp-block-post-excerpt__more-link:not(.wp-block-button__link):not(.has-text-color) {
+    color: #000;
+  }
 }
 
 
@@ -442,6 +448,8 @@ html.pds-dark {
     line-height: 1.5;
     text-align: center;
     text-decoration: none;
+    // sombra suave en reposo: la página es blanca y el botón no se distinguía (Daniel, 29/12)
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.18);
     transition: 0.25s;
 
     &:hover {

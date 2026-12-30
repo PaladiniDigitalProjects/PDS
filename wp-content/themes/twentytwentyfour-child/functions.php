@@ -837,3 +837,13 @@ function pds_il_servei_en_linea( $html, $block ) {
 	);
 }
 add_filter( 'render_block', 'pds_il_servei_en_linea', 10, 2 );
+
+/**
+ * Saca del sitemap de Yoast los archivos /services/ y /proyecto/ de cualquier idioma.
+ * Redirigen (301, .htaccess) a las páginas Services y Solutions; WPML los añade igualmente en es y ca.
+ */
+function pds_sitemap_sin_archivos( $output, $url ) {
+	$path = isset( $url['loc'] ) ? (string) wp_parse_url( $url['loc'], PHP_URL_PATH ) : '';
+	return preg_match( '#^/(?:(?:es|ca)/)?(?:services|proyecto)/?$#', $path ) ? '' : $output;
+}
+add_filter( 'wpseo_sitemap_url', 'pds_sitemap_sin_archivos', 20, 2 );

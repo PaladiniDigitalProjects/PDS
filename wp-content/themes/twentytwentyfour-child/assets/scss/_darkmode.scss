@@ -237,4 +237,35 @@ html.pds-dark {
     background-color: #fff;
     color: $dm-fondo;
   }
+
+  // Ventana flotante del chat (abajo a la derecha): blanca también en oscuro, con los
+  // colores del modo claro (Daniel, 29/12). El chat incrustado en la home sigue en
+  // oscuro: es transparente y va sobre el fondo de la página.
+  .pdswt-chat.pdswt-chat--floating {
+    --pdswt-bg: #fff;
+    --pdswt-ink: #343434;
+    --pdswt-accent: #0000ff;
+
+    .pdswt-chat__input {
+      color: var(--pdswt-accent);
+
+      &::placeholder {
+        color: var(--pdswt-ink);
+        opacity: 0.4;
+      }
+    }
+
+    .pdswt-chat__send {
+      background-color: var(--pdswt-accent);
+      color: #fff;
+    }
+
+    .pdswt-chat__sources {
+      color: #7a756a;
+
+      a {
+        color: var(--pdswt-accent);
+      }
+    }
+  }
 }

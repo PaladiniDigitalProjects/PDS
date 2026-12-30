@@ -7,7 +7,7 @@
     height: 5rem;
     position: fixed;
     bottom: 2rem;
-    right: 2rem;
+    right: 6.5rem; // a la izquierda del botón del chat, que ocupa 90px (Daniel, 29/12)
     background-color: $primary;
     z-index: 9999;
     box-shadow: 0 0 10px 0 rgba(0,0,0,0.5);
@@ -30,4 +30,10 @@
         -webkit-box-shadow: 0 0 0 0 rgba(174, 174, 174, 0);
          -moz-box-shadow: 0 0 0 0 rgba(174, 174, 174, 0);
     }
+}
+
+// En partners y proyectos, el margen lateral del contenido (!important) lo estiraba y
+// salía ovalado. La clase repetida es para ganar a esa regla en especificidad.
+.edit-post-link.edit-post-link.edit-post-link.edit-post-link.edit-post-link {
+    padding: 0 !important;
 }
